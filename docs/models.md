@@ -7,11 +7,11 @@
 Model utilitzat dins l'aplicació Angular:
 
 ```typescript
-export type Nivell = "Principiant" | "Intermedi" | "Avançat";
-export type Categoria = "Push" | "Pull" | "Legs" | "Core" | "Skills";
+export type Nivell = 'Principiant' | 'Intermedi' | 'Avançat';
+export type Categoria = 'Push' | 'Pull' | 'Legs' | 'Core' | 'Skills';
 
 export interface Entrenament {
-  id: number;
+  id: string;
   nom: string;
   descripcio: string;
   nivell: Nivell;
@@ -39,6 +39,19 @@ export interface EntrenamentApi {
 }
 ```
 
+### CercaDesada
+
+Model utilitzat per guardar les cerques al localStorage
+
+```typescript
+export interface CercaDesada {
+  terme: string;
+  categoria: 'Totes' | Categoria;
+  nivell: 'Tots' | Nivell;
+  data: string;
+}
+```
+
 ## Adaptadors
 
 ### adaptarEntrenamentAPI()
@@ -60,16 +73,16 @@ Aplica `adaptarEntrenamentAPI()` a un array d'entrenaments.
 
 Retorna un element amb valors per defecte per inicialitzar formularis.
 
+
 ## Mapeig de camps
 
-| Camp API     | Camp intern  | Transformació                                       |
-| ------------ | ------------ | --------------------------------------------------- |
-| `id`         | `id`         | `numeroSegur()` per convertir de string a number    |
-| `nom`        | `nom`        | `trim()`                                            |
-| `descripcio` | `descripcio` | `trim()`                                            |
-| `nivell`     | `nivell`     | `trim()` + normalització a Nivell                   |
-| `categoria`  | `categoria`  | `trim()` + normalització a Categoria                |
-| `data`       | `data`       | Conversió de string a `Date`                        |
-| `durada`     | `durada`     | `numeroSegur()` (0 si no és vàlid)                  |
-| `esDestacat` | `destacat`   | Renombrat, per defecte `false`                      |
-
+| Camp API     | Camp intern  | Transformació                                    |
+| ------------ | ------------ | ------------------------------------------------ |
+| `id`         | `id`         | Cap                                              |
+| `nom`        | `nom`        | `trim()`                                         |
+| `descripcio` | `descripcio` | `trim()`                                         |
+| `nivell`     | `nivell`     | `trim()` + normalització a Nivell                |
+| `categoria`  | `categoria`  | `trim()` + normalització a Categoria             |
+| `data`       | `data`       | Conversió de string a `Date`                     |
+| `durada`     | `durada`     | `numeroSegur()` (0 si no és vàlid)               |
+| `esDestacat` | `destacat`   | Renombrat, per defecte `false`                   |

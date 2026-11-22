@@ -28,9 +28,19 @@
       font-size: 2.5rem;
     }
 
+    h2 {
+      margin-bottom: 1rem;
+    }
+
     p {
       margin: 0.3em 0;
     }
+  }
+
+  .cap-cataleg{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   button {
@@ -130,10 +140,27 @@
   top: 0;
 }
 
+.banner-error {
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 1px solid #d32f2f;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #d32f2f;
+
+  button {
+    margin-top: 0.5rem;
+  }
+}
+
 .prova-cerca {
   display: flex;
   gap: 1rem;
   margin: 1rem;
   align-items: center;
   justify-content: center;
+}
+
+.form-nou-ent{
+  margin: 1rem;
 }

@@ -67,6 +67,7 @@ Dominika Fedak
 ## Descripció
 
 EntrenaLog és una aplicació de consulta i seguiment d'entrenaments de cal·listènia, organitzats per categoria i nivell de dificultat.
+L'aplicació permet consultar entrenaments disponibles, filtrar per nom, descripció, categoría o nivell, i afegir nous entrenaments.
 
 ## Versions utilitzades
 
@@ -87,6 +88,15 @@ ng serve
 L'aplicació es pot consultar a:
 http://localhost:4200
 
+Per iniciar l'API amb json-server, utilitzar la següent comanda:
+
+```bash
+npm run api
+```
+
+L'API es pot consultar a:
+http://localhost:4301/entrenaments
+
 ## Estat de l'EAC1
 
 Finalitzada. 
@@ -102,6 +112,24 @@ En la branca creada amb anterioritat, ra2-components, s'han creat els següents 
 - Filtres entrenaments: permet filtrar els entrenaments per nom o descripció, categoria i nivell de dificultat.
 
 També s'han incorporat millores d'accessibilitat, un disseny responsive adaptable a diferents mides de pantalla i validacions bàsiques al formulari de filtres.
+
+## Estat de l'EAC3
+
+En la branca creada amb anterioritat, ra3-serveis, s'han creat els següents components:
+
+- Formulari cerca: formulari que cerca per text, categoria i nivell, amb validacions
+- Formulari nou entrenament: formulari que permet afegir un nou entrenament
+
+En la mateixa branca, s'han creat els següents serveis:
+
+- EntrenamentService: permet consultar i crear entrenaments mitjançant peticions HTTP, gestiona els estats de càrrega i error,
+- HistorialCerquesService: permet guardar cerques recents al localStorage, evita duplicacions i pot netejar l'historial.
+
+A part, s'ha incorporat el següent:
+
+- S'han substituit les dades mock per un API amb json-server que conté els entrenaments.
+- Actualització del model d'entrenament amb nous models per l'API i adaptadors per la transformació de les dades de l'API al model intern.
+- Directori 'docs' que conté documentació dels models, serveis i formularis.
 
 ## Enllaç del repositori
 

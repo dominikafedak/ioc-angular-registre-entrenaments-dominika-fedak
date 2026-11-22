@@ -38,7 +38,13 @@
   </aside>
 
   <section class="cataleg" aria-labelledby="titol-cataleg">
-    <h2 id="titol-cataleg">Entrenaments de calistenia</h2>
+    <div class="cap-cataleg">
+      <h2 id="titol-cataleg">Entrenaments de calistenia</h2>
+
+      <button type="button" class="form-nou-ent" (click)="mostraFormNouEnt = !mostraFormNouEnt">
+        {{ mostraFormNouEnt ? 'Tancar formulari' : 'Afegir entrenament' }}
+      </button>
+    </div>
 
     <!-- <div class="prova-cerca">
       <button
@@ -54,30 +60,22 @@
       </button>
     </div> -->
 
+    <!-- Mostrem formulari nou entrenament si se li clica sobre el botó d'afegir nou entrenament -->
+    @if (mostraFormNouEnt) {
+      <app-formulari-nou-entrenament />
+    }
+
     <app-formulari-cerca (cercaEnviada)="onCerca($event)" />
-
-    <!-- <app-formulari-nou-entrenament /> -->
-
-
-    <!-- <app-filtres-entrenaments (filtresCanviats)="actualitzaFiltres($event)" />
-
-    <p class="resultats" role="status">
-      {{ entrenamentsFiltrats.length }} de {{ entrenaments.length }} entrenaments
-    </p>
-
-    <app-llista-entrenaments
-      [entrenaments]="entrenamentsFiltrats"
-      [elementSeleccionatId]="entrenamentSeleccionat?.id"
-      (selecciona)="seleccionaEntrenament($event)"
-    /> -->
 
     @if (estat().estat === 'carregant') {
       <p role="status">Carregant entrenaments...</p>
     }
 
     @if (estat().estat === 'error') {
-      <p role="alert">{{ estat().error }}</p>
-      <button type="button" (click)="reintentar()">Reintenta</button>
+      <div class="banner-error" role="alert">
+        <p>{{ estat().error }}</p>
+        <button type="button" (click)="reintentar()">Reintenta</button>
+      </div>
     }
 
     @if (estat().estat === 'exit') {
