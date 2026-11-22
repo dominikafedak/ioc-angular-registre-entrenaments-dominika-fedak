@@ -1,0 +1,185 @@
+.formulari-cerca {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  background: #f5f7fa;
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+  }
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 220px;
+  flex: 1;
+}
+
+.camp label {
+  font-weight: 600;
+}
+
+.camp input,
+.camp select {
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #cfd8dc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.camp input:focus-visible,
+.camp select:focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 2px;
+}
+
+.entrada {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.input-cerca {
+  flex: 1;
+  min-width: 0;
+}
+
+.indicadors {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.spinner-petit {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #eeeeee;
+  border-top: 2px solid #04a55a;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-netejar {
+  background: white;
+  border: 1px solid #016b3a;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  color: #016b3a;
+  font-size: 1rem;
+  cursor: pointer;
+
+  &:hover {
+    color: #d32f2f;
+    border: 1px solid #d32f2f;
+  }
+}
+
+.missatge-error {
+  font-size: 1rem;
+  color: #d32f2f;
+}
+
+.accions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.accions button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #04a55a;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #016b3a;
+  }
+}
+
+.accions button:disabled {
+  background: #b0bec5;
+  cursor: not-allowed;
+}
+
+.accions button.secundari, .btn-netejar-hist {
+  padding: 0.6rem 1rem;
+  border: 1px solid #04a55a;
+  color: #04a55a;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #04a55a;
+    color: #fff;
+  }
+}
+
+.accions button:focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.capcalera-historial {
+  display: flex;
+  justify-content:space-between;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+}
+
+.historial {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d6d6d6;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    background: white;
+    color: gray;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #04a55a;
+      background-color: #04a55a1a;
+    }
+  }
+}

@@ -11,7 +11,7 @@ import { TargetaEntrenament } from '../targeta-entrenament/targeta-entrenament.c
 
 export class LlistaEntrenaments {
   @Input({ required: true }) entrenaments: Entrenament[] = [];
-  @Input() elementSeleccionatId?: number;
+  @Input() elementSeleccionatId?: string;
   @Output() selecciona = new EventEmitter<Entrenament>();
 
   propagaSeleccio(entrenament: Entrenament): void {

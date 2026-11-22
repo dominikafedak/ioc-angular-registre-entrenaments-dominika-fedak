@@ -1,0 +1,87 @@
+<div class="formulari-cerca">
+  <form [formGroup]="formulari" (ngSubmit)="enviar()" aria-label="Cerca d'entrenaments">
+    <div class="camp camp-cerca">
+      <label for="terme">Cerca per nom o descripció</label>
+      <div class="entrada">
+        <input
+          id="terme"
+          type="search"
+          formControlName="terme"
+          placeholder="Mínim 3 caràcters"
+          class="input-cerca"
+          [class.invalid]="mostrarErrors"
+          aria-describedby="ajuda-terme error-terme"
+        />
+        <div class="indicadors">
+          @if (terme.pending) {
+            <span class="spinner-petit" aria-hidden="true"></span>
+            <span class="visually-hidden">Comprovant...</span>
+          }
+          @if (terme.value) {
+            <button
+              type="button"
+              class="btn-netejar"
+              (click)="netejar()"
+              aria-label="Neteja la cerca"
+            >
+              ✕
+            </button>
+          }
+        </div>
+      </div>
+      @if (mostrarErrors) {
+        <p id="error-terme" class="missatge-error" role="alert">{{ missatgeError }}</p>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="categoria">Categoria</label>
+      <select id="categoria" formControlName="categoria">
+        <option value="Totes">Totes</option>
+        @for (categoria of categories; track categoria) {
+          <option [value]="categoria">{{ categoria }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="camp">
+      <label for="nivell">Nivell</label>
+      <select id="nivell" formControlName="nivell">
+        <option value="Tots">Tots</option>
+        @for (nivell of nivells; track nivell) {
+          <option [value]="nivell">{{ nivell }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="accions">
+      <button type="submit" class="btn-cercar" [disabled]="formulari.invalid || formulari.pending">
+        Cercar
+      </button>
+      <button type="button" class="secundari" (click)="netejar()">Restableix</button>
+    </div>
+  </form>
+
+  <section class="historial" aria-labelledby="titol-historial">
+    <div class="capcalera-historial">
+      <h2 id="titol-historial">Cerques recents</h2>
+      @if (historial.historial().length > 0) {
+        <button type="button" class="btn-netejar-hist" (click)="historial.netejar()">Neteja</button>
+      }
+    </div>
+
+    @if (historial.historial().length > 0) {
+      <ul>
+        @for (cerca of historial.historial(); track cerca.data) {
+          <li>
+            <button type="button" class="llistat-cerques" (click)="recuperar(cerca)">
+              Text: '{{ cerca.terme }} ' - Categoria: {{ cerca.categoria }} - Nivell: {{ cerca.nivell }}
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>Encara no hi ha cerques desades.</p>
+    }
+  </section>
+</div>

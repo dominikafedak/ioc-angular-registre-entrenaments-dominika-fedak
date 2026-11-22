@@ -2,7 +2,7 @@ import { Entrenament } from '../models/entrenament.model';
 
 export const DADES_ENTRENAMENTS: Entrenament[] = [
   {
-    id: 1,
+    id: '1',
     nom: 'Flexions',
     descripcio: 'Exercici bàsic: mans i puntes dels peus a terra, tronc i cames recte.',
     nivell: 'Principiant',
@@ -12,7 +12,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 2,
+    id: '2',
     nom: 'Pike push ups',
     descripcio: "Mans i peus s'acosten amb la cadera elevada. Preparen pel pi.",
     nivell: 'Intermedi',
@@ -22,7 +22,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 3,
+    id: '3',
     nom: 'Flexions arqueres',
     descripcio: "Es flexiona un braç mentre l'altre queda completament estirat.",
     nivell: 'Avançat',
@@ -32,7 +32,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: true,
   },
   {
-    id: 4,
+    id: '4',
     nom: 'Australian pull ups',
     descripcio: "Remo en barra baixa amb agafada prona. Es regula variant l'alçada.",
     nivell: 'Principiant',
@@ -42,7 +42,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 5,
+    id: '5',
     nom: 'Dominades prones',
     descripcio: 'Palmes endavant. Passar la barbeta per sobre la barra i baixar del tot.',
     nivell: 'Intermedi',
@@ -52,7 +52,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 6,
+    id: '6',
     nom: 'Muscle up',
     descripcio: 'Des de penjat, pujar de forma explosiva fins a quedar en fons sobre la barra.',
     nivell: 'Avançat',
@@ -62,7 +62,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 7,
+    id: '7',
     nom: 'Sentadilles assistides',
     descripcio: 'Amb una barra baixa de suport, baixar fins a 90º.',
     nivell: 'Principiant',
@@ -72,7 +72,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 8,
+    id: '8',
     nom: 'Bulgarian squat',
     descripcio: 'Amb un peu recolzat en un banc o barra baixa, fer gambades.',
     nivell: 'Intermedi',
@@ -82,7 +82,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: true,
   },
   {
-    id: 9,
+    id: '9',
     nom: 'Pistol squat',
     descripcio: 'A la pata coixa, es baixa amb una cama estirada fins a rosar el terra.',
     nivell: 'Avançat',
@@ -92,7 +92,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 10,
+    id: '10',
     nom: 'Planxa abdominals',
     descripcio: 'Puntes dels peus i avantbraços a terra. Aguantar el màxim temps.',
     nivell: 'Principiant',
@@ -102,7 +102,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 11,
+    id: '11',
     nom: 'Knee raises en barra',
     descripcio: 'Penjat de la barra, portar els genolls al pit sense flexionar els braços.',
     nivell: 'Intermedi',
@@ -112,7 +112,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
   {
-    id: 12,
+    id: '12',
     nom: 'Windshield wipers',
     descripcio: "A la barra, cos en L, portar els peus d'un costat a l'altre amb les cames rectes.",
     nivell: 'Avançat',
@@ -122,7 +122,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
       {
-    id: 13,
+    id: '13',
     nom: 'Granota',
     descripcio: "De cuclilles, mans a terra i inclinar-se endavant fins a aixecar els peus.",
     nivell: 'Principiant',
@@ -132,7 +132,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: true,
   },
     {
-    id: 14,
+    id: '14',
     nom: 'Pi',
     descripcio: "Impuls a pino i mantenir l'equilibri sense moure les mans.",
     nivell: 'Intermedi',
@@ -142,7 +142,7 @@ export const DADES_ENTRENAMENTS: Entrenament[] = [
     destacat: false,
   },
     {
-    id: 15,
+    id: '15',
     nom: 'Front lever',
     descripcio: "A la barra amb agafada prona, cos paral·lel al terra i cames estirades.",
     nivell: 'Avançat',

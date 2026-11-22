@@ -1,0 +1,77 @@
+<form
+  class="formulari-alta"
+  [formGroup]="formulari"
+  (ngSubmit)="crear()"
+  aria-label="Nou entrenament"
+>
+  <h2>Afegir un entrenament</h2>
+
+  <div class="camp">
+    <label for="nom">Nom</label>
+    <input id="nom" type="text" formControlName="nom" [class.invalid]="teError('nom')" />
+    @if (teError('nom')) {
+      <p class="missatge-error" role="alert">El nom és obligatori (mínim 3 caràcters).</p>
+    }
+  </div>
+
+  <div class="camp">
+    <label for="descripcio">Descripció</label>
+    <textarea
+      id="descripcio"
+      formControlName="descripcio"
+      rows="2"
+      [class.invalid]="teError('descripcio')"
+    ></textarea>
+    @if (teError('descripcio')) {
+      <p class="missatge-error" role="alert">La descripció és obligatòria (mínim 10 caràcters).</p>
+    }
+  </div>
+
+  <div class="fila">
+    <div class="camp">
+      <label for="categoria-nou">Categoria</label>
+      <select id="categoria-nou" formControlName="categoria">
+        @for (categoria of categories; track categoria) {
+          <option [value]="categoria">{{ categoria }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="camp">
+      <label for="nivell-nou">Nivell</label>
+      <select id="nivell-nou" formControlName="nivell">
+        @for (nivell of nivells; track nivell) {
+          <option [value]="nivell">{{ nivell }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="camp">
+      <label for="durada">Durada (minuts)</label>
+      <input
+        id="durada"
+        type="number"
+        min="1"
+        formControlName="durada"
+        [class.invalid]="teError('durada')"
+      />
+      @if (teError('durada')) {
+        <p class="missatge-error" role="alert">La durada ha de ser superior a 0 minuts.</p>
+      }
+    </div>
+  </div>
+
+  <div class="accions">
+    <button type="submit" [disabled]="formulari.invalid || enviant()">
+      {{ enviant() ? 'Enviant...' : 'Crear entrenament' }}
+    </button>
+  </div>
+
+  @if (missatge()) {
+    <p class="missatge-exit" role="status">{{ missatge() }}</p>
+  }
+
+  @if (error()) {
+    <p class="missatge-error" role="alert">{{ error() }}</p>
+  }
+</form>

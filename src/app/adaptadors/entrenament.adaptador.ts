@@ -1,4 +1,10 @@
-import { Entrenament, EntrenamentApi, Nivell, Categoria } from '../models/entrenament.model';
+import {
+  Entrenament,
+  EntrenamentApi,
+  Nivell,
+  Categoria,
+  NouEntrenament,
+} from '../models/entrenament.model';
 
 // Normalitzem les categories i nivells amb els inicialment definits
 const CATEGORIES_NORMALITZADES: Record<string, Categoria> = {
@@ -34,7 +40,7 @@ function numeroSegur(valor: unknown, perDefecte = 0): number {
 // Funció per adaptar un objecte EntrenamentApi (extern) a Entrenament (intern)
 export function adaptarEntrenamentAPI(extern: EntrenamentApi): Entrenament {
   return {
-    id: numeroSegur(extern.id),
+    id: String(extern.id),
     nom: extern.nom.trim(),
     descripcio: extern.descripcio.trim(),
     nivell: normalitzaNivell(extern.nivell),
@@ -53,7 +59,7 @@ export function adaptarEntrenamentsAPI(apiEntrenaments: EntrenamentApi[]): Entre
 // Retorna un entrenament amb valors per defecte, ja que per nivell i categoria només hi ha certs valors definits
 export function entrenamentBuit(): Entrenament {
   return {
-    id: 0,
+    id: "",
     nom: '',
     descripcio: '',
     nivell: 'Principiant',
@@ -61,5 +67,18 @@ export function entrenamentBuit(): Entrenament {
     data: new Date(),
     durada: 0,
     destacat: false,
+  };
+}
+
+
+export function prepararEntrenamentApi(nou: NouEntrenament): Omit<EntrenamentApi, 'id'> {
+  return {
+    nom: nou.nom.trim(),
+    descripcio: nou.descripcio.trim(),
+    nivell: normalitzaNivell(nou.nivell),
+    categoria: normalitzaCategoria(nou.categoria),
+    data: nou.data.toISOString().slice(0,10), // Faig slice perque no surti l'hora
+    durada: numeroSegur(nou.durada),
+    esDestacat: false,
   };
 }

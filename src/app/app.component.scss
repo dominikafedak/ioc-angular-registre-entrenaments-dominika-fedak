@@ -33,6 +33,34 @@
     }
   }
 
+  button {
+    padding: 0.6rem 1rem;
+    align-self: flex-end;
+    border: none;
+    border-radius: 6px;
+    background: #04a55a;
+    color: #fff;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #016b3a;
+    }
+  }
+
+  .btn-reintenta {
+    padding: 0.6rem 1rem;
+    border:1px solid #04a55a;
+    color: #04a55a;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #04a55a;
+      color: #fff;
+    }
+  }
+
   aside,
   .targeta {
     border: 1px solid #d6d6d6;
@@ -43,27 +71,13 @@
   aside {
     flex: 1;
     display: flex;
-    flex-direction: column ;
+    flex-direction: column;
     gap: 0.5em;
     min-width: 200px;
     padding: 1em;
 
     p {
       margin: 0;
-    }
-
-    button {
-      padding: 0.6rem 1rem;
-      align-self: flex-end;
-      border: none;
-      border-radius: 6px;
-      background: #04a55a;
-      color: #fff;
-      cursor: pointer;
-
-      &:hover {
-        background-color: #016b3a;
-      }
     }
   }
 
@@ -114,4 +128,12 @@
 
 .skip-link:focus {
   top: 0;
+}
+
+.prova-cerca {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem;
+  align-items: center;
+  justify-content: center;
 }

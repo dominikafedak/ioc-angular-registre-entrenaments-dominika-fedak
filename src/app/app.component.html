@@ -4,7 +4,10 @@
   <section class="capcalera">
     <h1>{{ nomApp }}</h1>
     <p>Dominika Fedak</p>
-    <p>Aplicació de consulta i seguiment d'entrenaments de cal·listènia, organitzats per categoria i nivell de dificultat.</p>
+    <p>
+      Aplicació de consulta i seguiment d'entrenaments de cal·listènia, organitzats per categoria i
+      nivell de dificultat.
+    </p>
   </section>
 
   <section class="targeta">
@@ -12,12 +15,14 @@
     <p><strong>Nom de l'aplicació:</strong> {{ nomApp }}</p>
     <p><strong>Nom de l'autor:</strong> Dominika Fedak</p>
     <p>
-      <strong>Descripció:</strong> Catàleg d'exercicis de cal·listènia que permet consultar entrenaments de Push, Pull, Legs, Core i Skills, filtrar-los per categoria, nivell de dificultat o text de cerca, i visualitzar-ne la informació detallada.
+      <strong>Descripció:</strong> Catàleg d'exercicis de cal·listènia que permet consultar
+      entrenaments de Push, Pull, Legs, Core i Skills, filtrar-los per categoria, nivell de
+      dificultat o text de cerca, i visualitzar-ne la informació detallada.
     </p>
   </section>
 
   <aside class="detall" aria-live="polite">
-      @if (entrenamentSeleccionat) {
+    @if (entrenamentSeleccionat) {
       <h2>{{ entrenamentSeleccionat.nom }}</h2>
       <p>{{ entrenamentSeleccionat.descripcio }}</p>
       <ul>
@@ -27,7 +32,7 @@
         <li><strong>Data:</strong> {{ entrenamentSeleccionat.data | date: 'dd/MM/yyyy' }}</li>
       </ul>
       <button type="button" (click)="tancaDetall()">Tanca el detall</button>
-    }  @else {
+    } @else {
       <p>Seleccioneu un entrenament per veure'n el detall.</p>
     }
   </aside>
@@ -35,7 +40,26 @@
   <section class="cataleg" aria-labelledby="titol-cataleg">
     <h2 id="titol-cataleg">Entrenaments de calistenia</h2>
 
-    <app-filtres-entrenaments (filtresCanviats)="actualitzaFiltres($event)" />
+    <!-- <div class="prova-cerca">
+      <button
+        type="button"
+        (click)="
+          entrenamentService.cercar({ terme: 'flexions', categoria: 'Totes', nivell: 'Tots' })
+        "
+      >
+        Cerca "flexions"
+      </button>
+      <button type="button" class="btn-reintenta" (click)="entrenamentService.reintentar()">
+        Reintenta
+      </button>
+    </div> -->
+
+    <app-formulari-cerca (cercaEnviada)="onCerca($event)" />
+
+    <!-- <app-formulari-nou-entrenament /> -->
+
+
+    <!-- <app-filtres-entrenaments (filtresCanviats)="actualitzaFiltres($event)" />
 
     <p class="resultats" role="status">
       {{ entrenamentsFiltrats.length }} de {{ entrenaments.length }} entrenaments
@@ -45,9 +69,27 @@
       [entrenaments]="entrenamentsFiltrats"
       [elementSeleccionatId]="entrenamentSeleccionat?.id"
       (selecciona)="seleccionaEntrenament($event)"
-    />
-  </section>
+    /> -->
 
+    @if (estat().estat === 'carregant') {
+      <p role="status">Carregant entrenaments...</p>
+    }
+
+    @if (estat().estat === 'error') {
+      <p role="alert">{{ estat().error }}</p>
+      <button type="button" (click)="reintentar()">Reintenta</button>
+    }
+
+    @if (estat().estat === 'exit') {
+      <p class="resultats" role="status">{{ estat().entrenaments.length }} entrenaments trobats</p>
+
+      <app-llista-entrenaments
+        [entrenaments]="estat().entrenaments"
+        [elementSeleccionatId]="entrenamentSeleccionat?.id"
+        (selecciona)="seleccionaEntrenament($event)"
+      />
+    }
+  </section>
 </main>
 
 <router-outlet />
