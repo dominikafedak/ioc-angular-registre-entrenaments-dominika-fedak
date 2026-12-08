@@ -25,7 +25,6 @@ export interface CriterisCerca {
 
 @Service()
 export class EntrenamentService {
-
   // client HHTP per comunicar-se amb lAPI
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/entrenaments`;
@@ -96,14 +95,14 @@ export class EntrenamentService {
     );
   }
 
-  // numero de resultats que coincideixen amb un terme 
+  // numero de resultats que coincideixen amb un terme
   comptarResultats(terme: string): Observable<number> {
     return this.obtenirEntrenaments({ terme, categoria: 'Totes', nivell: 'Tots' }).pipe(
       map((entrenaments) => entrenaments.length),
     );
   }
 
-  // petició GET aplicant els filtres de cerca 
+  // petició GET aplicant els filtres de cerca
   private obtenirEntrenaments(criteris: CriterisCerca): Observable<Entrenament[]> {
     let params = new HttpParams();
     if (criteris.categoria !== 'Totes') {
@@ -143,5 +142,10 @@ export class EntrenamentService {
       default:
         return `Error inesperat (${error.status}): ${error.message}`;
     }
+  }
+
+  // Obtenir un entrenament per id
+  obtenirPerId(id: string): Observable<Entrenament> {
+    return this.http.get<EntrenamentApi>(`${this.apiUrl}/${id}`).pipe(map(adaptarEntrenamentAPI));
   }
 }

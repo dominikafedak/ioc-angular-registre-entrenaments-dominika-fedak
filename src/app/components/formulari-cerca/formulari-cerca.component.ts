@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject, Input } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { CriterisCerca, EntrenamentService } from '../../services/entrenament.service';
@@ -31,18 +31,28 @@ export class FormulariCercaComponent {
     nivell: new FormControl<'Tots' | Nivell>('Tots', { nonNullable: true }),
   });
 
+  @Input() set valorsInicials(criteris: CriterisCerca | undefined) {
+    if (criteris) {
+      this.formulari.patchValue(criteris, { emitEvent: false });
+    }
+  }
+
   enviar(): void {
     if (this.formulari.invalid) {
       this.formulari.markAllAsTouched();
       return;
     }
     const criteris = this.formulari.getRawValue();
-    this.historial.desar(criteris.terme, criteris.categoria, criteris.nivell); 
+    this.historial.desar(criteris.terme, criteris.categoria, criteris.nivell);
     this.emetre();
   }
 
   recuperar(cerca: CercaDesada): void {
-    this.formulari.patchValue({ terme: cerca.terme, categoria: cerca.categoria, nivell: cerca.nivell });
+    this.formulari.patchValue({
+      terme: cerca.terme,
+      categoria: cerca.categoria,
+      nivell: cerca.nivell,
+    });
     this.enviar();
   }
 

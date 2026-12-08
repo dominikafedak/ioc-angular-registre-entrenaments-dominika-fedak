@@ -1,5 +1,4 @@
 <div class="main">
-
   <section class="targeta">
     <h2>Dades del projecte</h2>
     <p><strong>Nom de l'aplicació:</strong> {{ nomApp }}</p>
@@ -11,7 +10,7 @@
     </p>
   </section>
 
-  <aside class="detall" aria-live="polite">
+  <!-- <aside class="detall" aria-live="polite">
     @if (entrenamentSeleccionat) {
       <h2>{{ entrenamentSeleccionat.nom }}</h2>
       <p>{{ entrenamentSeleccionat.descripcio }}</p>
@@ -25,7 +24,7 @@
     } @else {
       <p>Seleccioneu un entrenament per veure'n el detall.</p>
     }
-  </aside>
+  </aside> -->
 
   <section class="cataleg" aria-labelledby="titol-cataleg">
     <div class="cap-cataleg">
@@ -41,7 +40,7 @@
       <app-formulari-nou-entrenament />
     }
 
-    <app-formulari-cerca (cercaEnviada)="onCerca($event)" />
+    <app-formulari-cerca [valorsInicials]="criterisInicials" (cercaEnviada)="onCerca($event)" />
 
     @if (estat().estat === 'carregant') {
       <p role="status">Carregant entrenaments...</p>
@@ -59,7 +58,7 @@
 
       <app-llista-entrenaments
         [entrenaments]="estat().entrenaments"
-        [elementSeleccionatId]="entrenamentSeleccionat?.id"
+        /* [elementSeleccionatId]="entrenamentSeleccionat?.id" */
         (selecciona)="seleccionaEntrenament($event)"
       />
     }
