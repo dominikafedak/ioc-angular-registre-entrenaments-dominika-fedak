@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-// import { authGuard } from './guards/auth.guard';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'cataleg', pathMatch: 'full' },
@@ -29,7 +29,6 @@ export const routes: Routes = [
       ),
     data: { breadcrumb: 'Estadístiques' },
   },
-  /*
   {
     path: 'admin',
     canActivate: [authGuard],
@@ -38,6 +37,5 @@ export const routes: Routes = [
         .then((m) => m.ADMIN_ROUTES),
     data: { breadcrumb: 'Administració' },
   },
-  */
   { path: '**', redirectTo: 'cataleg' },
 ];

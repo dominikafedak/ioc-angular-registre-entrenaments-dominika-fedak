@@ -1,1 +1,16 @@
-<p>admin-page works!</p>
+<section class="admin">
+  <h2>Administració del catàleg</h2>
+  @if (auth.usuari(); as usuari) {
+    <p>
+      Sessió iniciada com a <strong>{{ usuari.nom }}</strong
+      >.
+    </p>
+  }
+
+  <app-formulari-nou-entrenament />
+
+  <p class="accions">
+    <button type="button" (click)="vesAlCataleg()">Veure el catàleg actualitzat</button>
+    <a routerLink="/cataleg">o torna amb un enllaç</a>
+  </p>
+</section>

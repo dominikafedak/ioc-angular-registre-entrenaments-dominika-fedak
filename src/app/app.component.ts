@@ -10,7 +10,7 @@ import {
 import { DatePipe } from '@angular/common';
 import { filter } from 'rxjs';
 
-//import { AuthService } from './services/auth.service';
+import { AuthService } from './services/auth.service';
 
 interface Molla {
   etiqueta: string;
@@ -30,7 +30,7 @@ export class App {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  // readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
 
   readonly molles = signal<Molla[]>([]);
 

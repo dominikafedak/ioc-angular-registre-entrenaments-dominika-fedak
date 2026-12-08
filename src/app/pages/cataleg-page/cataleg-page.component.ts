@@ -4,13 +4,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Entrenament, Categoria, Nivell } from '../../models/entrenament.model';
 import { CriterisCerca, EntrenamentService } from '../../services/entrenament.service';
 import { LlistaEntrenaments } from '../../components/llista-entrenaments/llista-entrenaments.component';
-import { FormulariNouEntrenamentComponent } from '../../components/formulari-nou-entrenament/formulari-nou-entrenament.component';
 import { FormulariCercaComponent } from '../../components/formulari-cerca/formulari-cerca.component';
 
 @Component({
   imports: [
     LlistaEntrenaments,
-    FormulariNouEntrenamentComponent,
     FormulariCercaComponent,
   ],
   selector: 'app-cataleg-page',
@@ -22,9 +20,6 @@ export class CatalegPageComponent {
 
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-
-  //variable per poder mostrar el formulari de registre nou entrenament
-  mostraFormNouEnt = false;
 
   // Injectem el servei que consulta de l'API
   readonly entrenamentService = inject(EntrenamentService);

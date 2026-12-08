@@ -29,16 +29,10 @@
   <section class="cataleg" aria-labelledby="titol-cataleg">
     <div class="cap-cataleg">
       <h2 id="titol-cataleg">Entrenaments de calistenia</h2>
-
-      <button type="button" class="form-nou-ent" (click)="mostraFormNouEnt = !mostraFormNouEnt">
+      <!-- <button type="button" class="form-nou-ent" (click)="mostraFormNouEnt = !mostraFormNouEnt">
         {{ mostraFormNouEnt ? 'Tancar formulari' : 'Afegir entrenament' }}
-      </button>
+      </button> -->
     </div>
-
-    <!-- Mostrem formulari nou entrenament si se li clica sobre el botó d'afegir nou entrenament -->
-    @if (mostraFormNouEnt) {
-      <app-formulari-nou-entrenament />
-    }
 
     <app-formulari-cerca [valorsInicials]="criterisInicials" (cercaEnviada)="onCerca($event)" />
 

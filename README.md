@@ -131,6 +131,17 @@ A part, s'ha incorporat el següent:
 - Actualització del model d'entrenament amb nous models per l'API i adaptadors per la transformació de les dades de l'API al model intern.
 - Directori 'docs' que conté documentació dels models, serveis i formularis.
 
+## Estat de l'EAC4
+
+
+### Autenticació simulada
+
+La ruta /admin/nou està protegida amb authGuard.
+
+Les credencials de prova són:
+- Usuari: qualsevol nom amb un mínim de 3 caràcters
+- Contrasenya: ioc2026
+
 ## Enllaç del repositori
 
 https://github.com/dominikafedak/ioc-angular-registre-entrenaments-dominika-fedak

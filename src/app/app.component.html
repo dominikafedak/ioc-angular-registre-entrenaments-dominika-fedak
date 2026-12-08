@@ -14,11 +14,11 @@
     <a routerLink="/cataleg" routerLinkActive="actiu">Catàleg</a>
     <a routerLink="/estadistiques" routerLinkActive="actiu">Estadístiques</a>
     <a routerLink="/admin/nou" routerLinkActive="actiu">Administració</a>
-    <!-- @if (auth.usuari(); as usuari) {
+    @if (auth.usuari(); as usuari) {
      <button type="button" class="sessio" (click)="auth.tanca()">Sortir ({{ usuari.nom }})</button>
-    } @else { -->
+    } @else {
     <a routerLink="/login" routerLinkActive="actiu">Inici de sessió</a>
-    <!-- } -->
+    }
   </nav>
 </header>
 

@@ -4,7 +4,7 @@
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
-  
+
   min-height: 100vh;
   background: #f5f5f5;
 }
@@ -52,6 +52,12 @@
     }
   }
 
+  button.sessio:hover {
+    background: #dcece5;
+    color: #04a55a;
+    font-weight: 600;
+  }
+
   a.actiu {
     background: #dcece5;
     color: #04a55a;
@@ -60,7 +66,6 @@
 }
 
 .fil-ariadna {
-
   max-width: 1080px;
   margin: 10px auto;
   padding: 0rem 1rem;
