@@ -1,93 +1,39 @@
 <a href="#contingut-principal" class="skip-link">Saltar al contingut principal</a>
 
-<main class="main" id="contingut-principal">
-  <section class="capcalera">
+<header class="capcalera">
+  <div class="presentacio-pag">
     <h1>{{ nomApp }}</h1>
     <p>Dominika Fedak</p>
     <p>
       Aplicació de consulta i seguiment d'entrenaments de cal·listènia, organitzats per categoria i
       nivell de dificultat.
     </p>
-  </section>
+  </div>
 
-  <section class="targeta">
-    <h2>Dades del projecte</h2>
-    <p><strong>Nom de l'aplicació:</strong> {{ nomApp }}</p>
-    <p><strong>Nom de l'autor:</strong> Dominika Fedak</p>
-    <p>
-      <strong>Descripció:</strong> Catàleg d'exercicis de cal·listènia que permet consultar
-      entrenaments de Push, Pull, Legs, Core i Skills, filtrar-los per categoria, nivell de
-      dificultat o text de cerca, i visualitzar-ne la informació detallada.
-    </p>
-  </section>
+  <nav aria-label="Navegació principal">
+    <a routerLink="/cataleg" routerLinkActive="actiu">Catàleg</a>
+    <a routerLink="/estadistiques" routerLinkActive="actiu">Estadístiques</a>
+    <a routerLink="/admin/nou" routerLinkActive="actiu">Administració</a>
+    <!-- @if (auth.usuari(); as usuari) {
+     <button type="button" class="sessio" (click)="auth.tanca()">Sortir ({{ usuari.nom }})</button>
+    } @else { -->
+    <a routerLink="/login" routerLinkActive="actiu">Inici de sessió</a>
+    <!-- } -->
+  </nav>
+</header>
 
-  <aside class="detall" aria-live="polite">
-    @if (entrenamentSeleccionat) {
-      <h2>{{ entrenamentSeleccionat.nom }}</h2>
-      <p>{{ entrenamentSeleccionat.descripcio }}</p>
-      <ul>
-        <li><strong>Categoria:</strong> {{ entrenamentSeleccionat.categoria }}</li>
-        <li><strong>Nivell:</strong> {{ entrenamentSeleccionat.nivell }}</li>
-        <li><strong>Durada:</strong> {{ entrenamentSeleccionat.durada }} min</li>
-        <li><strong>Data:</strong> {{ entrenamentSeleccionat.data | date: 'dd/MM/yyyy' }}</li>
-      </ul>
-      <button type="button" (click)="tancaDetall()">Tanca el detall</button>
+<nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+  @for (molla of molles(); track molla.url; let ultima = $last) {
+    @if (ultima) {
+      <span aria-current="page"> {{ molla.etiqueta }} </span>
     } @else {
-      <p>Seleccioneu un entrenament per veure'n el detall.</p>
+      <a [routerLink]="molla.url"> {{ molla.etiqueta }} </a>
+      <!-- <span aria-hidden="true"> › </span> -->
+      <span aria-hidden="true"> > </span>
     }
-  </aside>
+  }
+</nav>
 
-  <section class="cataleg" aria-labelledby="titol-cataleg">
-    <div class="cap-cataleg">
-      <h2 id="titol-cataleg">Entrenaments de calistenia</h2>
-
-      <button type="button" class="form-nou-ent" (click)="mostraFormNouEnt = !mostraFormNouEnt">
-        {{ mostraFormNouEnt ? 'Tancar formulari' : 'Afegir entrenament' }}
-      </button>
-    </div>
-
-    <!-- <div class="prova-cerca">
-      <button
-        type="button"
-        (click)="
-          entrenamentService.cercar({ terme: 'flexions', categoria: 'Totes', nivell: 'Tots' })
-        "
-      >
-        Cerca "flexions"
-      </button>
-      <button type="button" class="btn-reintenta" (click)="entrenamentService.reintentar()">
-        Reintenta
-      </button>
-    </div> -->
-
-    <!-- Mostrem formulari nou entrenament si se li clica sobre el botó d'afegir nou entrenament -->
-    @if (mostraFormNouEnt) {
-      <app-formulari-nou-entrenament />
-    }
-
-    <app-formulari-cerca (cercaEnviada)="onCerca($event)" />
-
-    @if (estat().estat === 'carregant') {
-      <p role="status">Carregant entrenaments...</p>
-    }
-
-    @if (estat().estat === 'error') {
-      <div class="banner-error" role="alert">
-        <p>{{ estat().error }}</p>
-        <button type="button" (click)="reintentar()">Reintenta</button>
-      </div>
-    }
-
-    @if (estat().estat === 'exit') {
-      <p class="resultats" role="status">{{ estat().entrenaments.length }} entrenaments trobats</p>
-
-      <app-llista-entrenaments
-        [entrenaments]="estat().entrenaments"
-        [elementSeleccionatId]="entrenamentSeleccionat?.id"
-        (selecciona)="seleccionaEntrenament($event)"
-      />
-    }
-  </section>
+<main class="main" id="contingut-principal">
+  <router-outlet />
 </main>
-
-<router-outlet />

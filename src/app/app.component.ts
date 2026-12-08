@@ -1,15 +1,24 @@
-import { Component, signal, inject, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, inject } from '@angular/core';
+import {
+  RouterOutlet,
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+} from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { filter } from 'rxjs';
 
-import { Entrenament } from './models/entrenament.model';
-import { CriterisCerca, EntrenamentService } from './services/entrenament.service';
-import { LlistaEntrenaments } from './components/llista-entrenaments/llista-entrenaments.component';
-import { FormulariNouEntrenamentComponent } from './components/formulari-nou-entrenament/formulari-nou-entrenament.component';
-import { FormulariCercaComponent } from './components/formulari-cerca/formulari-cerca.component';
+//import { AuthService } from './services/auth.service';
+
+interface Molla {
+  etiqueta: string;
+  url: string;
+}
 
 @Component({
-  imports: [RouterOutlet, DatePipe, LlistaEntrenaments, FormulariNouEntrenamentComponent, FormulariCercaComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
@@ -18,35 +27,36 @@ export class App {
   protected readonly title = signal('ioc-angular-registre-entrenaments-dominika-fedak');
   public nomApp = 'EntrenaLog';
 
-  //variable per poder mostrar el formulari de registre nou entrenament
-  mostraFormNouEnt = false;
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
-  // Injectem el servei que consulta de l'API
-  readonly entrenamentService = inject(EntrenamentService);
-  // Estats obtinguts de l'API
-  readonly estat = this.entrenamentService.estat;
+  // readonly auth = inject(AuthService);
 
-  entrenamentSeleccionat: Entrenament | undefined = undefined;
+  readonly molles = signal<Molla[]>([]);
 
-  // Carrega els entrenaments en iniciar el component
-  ngOnInit(): void {
-    this.entrenamentService.carregarTot();
+  constructor() {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => this.molles.set(this.construeixMolles()));
   }
 
-  seleccionaEntrenament(entrenament: Entrenament): void {
-    this.entrenamentSeleccionat = entrenament;
-  }
+  /** Recorre la ruta activa i recull els breadcrumb de cada nivell */
+  private construeixMolles(): Molla[] {
+    const molles: Molla[] = [{ etiqueta: 'Inici', url: '/' }];
+    let url = '';
+    let actual = this.route.root;
 
-  tancaDetall(): void {
-    this.entrenamentSeleccionat = undefined;
-  }
-
-  onCerca(criteris: CriterisCerca): void {
-    this.entrenamentService.cercar(criteris);
-  }
-
-  // Reintenta la ultima consulta en cas d'error
-  reintentar(): void {
-    this.entrenamentService.reintentar();
+    while (actual.firstChild) {
+      actual = actual.firstChild;
+      const segments = actual.snapshot.url.map((s) => s.path).join('/');
+      if (segments) {
+        url += `/${segments}`;
+      }
+      const etiqueta = actual.snapshot.data['breadcrumb'];
+      if (etiqueta && molles[molles.length - 1].etiqueta !== etiqueta) {
+        molles.push({ etiqueta, url });
+      }
+    }
+    return molles;
   }
 }

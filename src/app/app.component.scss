@@ -4,123 +4,84 @@
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
+  
+  min-height: 100vh;
+  background: #f5f5f5;
+}
 
-  .main {
+.capcalera {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem;
+  align-items: center;
+
+  max-width: 1080px;
+  margin: 30px auto;
+  padding: 1.3em;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  text-align: center;
+
+  h1 {
+    margin: 0 0 0.3em;
+    font-size: 2.2rem;
+    // color: #04a55a;
+  }
+
+  nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
-    max-width: 1080px;
-    margin: 30px auto;
-    padding: 24px;
+    gap: 0.7rem;
   }
 
-  .capcalera,
-  .textObligatori,
-  .cataleg {
-    width: 100%;
-    padding: 1.3em;
-    border: 1px solid #eeeeee;
-    border-radius: 10px;
-    text-align: center;
-
-    h1 {
-      margin: 0 0 0.3em;
-      font-size: 2.5rem;
-    }
-
-    h2 {
-      margin-bottom: 1rem;
-    }
-
-    p {
-      margin: 0.3em 0;
-    }
-  }
-
-  .cap-cataleg{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  button {
-    padding: 0.6rem 1rem;
-    align-self: flex-end;
+  a,
+  .sessio {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #263238;
     border: none;
-    border-radius: 6px;
-    background: #04a55a;
-    color: #fff;
+    background: transparent;
+    font-size: 1rem;
     cursor: pointer;
 
-    &:hover {
-      background-color: #016b3a;
+    &:focus-visible {
+      outline: 3px solid #ffb300;
+      outline-offset: 2px;
     }
   }
 
-  .btn-reintenta {
-    padding: 0.6rem 1rem;
-    border:1px solid #04a55a;
+  a.actiu {
+    background: #dcece5;
     color: #04a55a;
-    border-radius: 6px;
-    background: white;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #04a55a;
-      color: #fff;
-    }
+    font-weight: 600;
   }
+}
 
-  aside,
-  .targeta {
-    border: 1px solid #d6d6d6;
-    background-color: #f3f3f3;
-    border-radius: 10px;
+.fil-ariadna {
+
+  max-width: 1080px;
+  margin: 10px auto;
+  padding: 0rem 1rem;
+  font-size: 0.9rem;
+  color: #555;
+
+  a {
+    color: #016b3a;
   }
+}
 
-  aside {
-    flex: 1;
-    display: flex;
+.contenidor {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (max-width: 700px) {
+  .capcalera {
     flex-direction: column;
-    gap: 0.5em;
-    min-width: 200px;
-    padding: 1em;
-
-    p {
-      margin: 0;
-    }
-  }
-
-  .targeta {
-    flex: 2;
-    min-width: 300px;
-    padding: 1.4em;
-
-    h2 {
-      margin-top: 0;
-    }
-
-    p {
-      margin: 0.3em 0;
-    }
-  }
-
-  .textObligatori {
-    font-weight: bold;
-    font-size: 1.5rem;
-  }
-
-  .detall {
-    position: sticky;
-    top: 1rem;
-    align-self: start;
-    padding: 1rem;
-    border-radius: 8px;
-    background: #f3f3f3;
-  }
-
-  .detall ul {
-    padding-left: 1.8em;
+    align-items: flex-start;
   }
 }
 
@@ -138,29 +99,4 @@
 
 .skip-link:focus {
   top: 0;
-}
-
-.banner-error {
-  padding: 1rem;
-  margin: 1rem 0;
-  border: 1px solid #d32f2f;
-  border-radius: 8px;
-  background: #fff1f1;
-  color: #d32f2f;
-
-  button {
-    margin-top: 0.5rem;
-  }
-}
-
-.prova-cerca {
-  display: flex;
-  gap: 1rem;
-  margin: 1rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.form-nou-ent{
-  margin: 1rem;
 }
