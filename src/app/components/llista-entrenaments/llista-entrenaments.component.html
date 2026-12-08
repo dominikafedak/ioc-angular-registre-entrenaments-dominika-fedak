@@ -1,10 +1,46 @@
-<section class="graella" aria-label="Llistat d'entrenaments">
+<!-- <section class="graella" aria-label="Llistat d'entrenaments">
   @for (entrenament of entrenaments; track entrenament.id) {
     <app-targeta-entrenament
       [entrenament]="entrenament"
       [seleccionada]="entrenament.id === elementSeleccionatId"
-      (selecciona)="propagaSeleccio($event)" />
+      (selecciona)="propagaSeleccio($event)"
+    />
   } @empty {
     <p class="missatge-buit" role="status">No hi ha entrenaments per mostrar.</p>
   }
-</section>
+</section> -->
+
+<cdk-virtual-scroll-viewport
+  [itemSize]="alcadaFila"
+  class="viewport"
+  aria-label="Llistat d'entrenaments"
+>
+    <article
+      *cdkVirtualFor="let entrenament of entrenaments; trackBy: trackById"
+      class="targeta"
+    >
+      <header class="targeta-capcalera">
+        <app-etiqueta-categoria
+          [categoria]="entrenament.categoria"
+          [destacat]="entrenament.destacat ?? false"
+        />
+        <time [attr.datetime]="entrenament.data">
+          {{ entrenament.data | date: 'dd/MM/yyyy' }}
+        </time>
+      </header>
+
+      <h3>{{ entrenament.nom }}</h3>
+      <p>{{ entrenament.descripcio }}</p>
+
+      <p class="detalls">
+        <span class="nivell"> {{ entrenament.nivell }} </span>
+        <span class="durada"> {{ entrenament.durada }} min</span>
+      </p>
+
+      <button type="button" (click)="propagaSeleccio(entrenament)">Veure detall</button>
+    </article>
+</cdk-virtual-scroll-viewport>
+
+@if (entrenaments.length === 0) {
+  <p class="missatge-buit" role="status">No hi ha entrenaments per mostrar.</p>
+}

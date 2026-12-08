@@ -1,1 +1,11 @@
-<p>estadistiques-page works!</p>
+<h2>Estadístiques</h2>
+
+<p>Aquesta secció es carrega de manera diferida: el seu codi no forma part del paquet inicial.</p>
+
+@defer (on viewport) {
+  <app-estadistiques-cataleg [entrenaments]="entrenamentService.estat().entrenaments" />
+} @placeholder {
+  <p class="placeholder">Les estadístiques es carregaran quan arribeu aquí.</p>
+} @loading (minimum 300ms) {
+  <p>Carregant estadístiques...</p>
+}

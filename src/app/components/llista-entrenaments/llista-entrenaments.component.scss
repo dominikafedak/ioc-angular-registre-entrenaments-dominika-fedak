@@ -1,19 +1,85 @@
-.graella {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+.viewport {
+  height: 600px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
 }
 
-.missatge-buit {
-  grid-column: 1 / -1;
-  padding: 3rem 1rem;
-  text-align: center;
-  color: #666;
-}
+.targeta {
+  height: 200px;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+  margin-bottom: 1rem;
 
-@media (max-width: 768px) {
-  .graella {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
+
+  &.seleccionada {
+    border-color: #19d2a4;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+    color: #555;
+  }
+
+  button {
+    align-self: flex-end;
+    margin-top: auto;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: #04a55a;
+    color: #fff;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid #ffb300;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.targeta-capcalera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.detalls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.nivell {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #e3f2fd;
+  color: #1976d2;
+  font-weight: 600;
+}
+
+.durada {
+  color: #f51d00;
+  font-weight: 600;
 }

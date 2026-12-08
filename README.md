@@ -75,6 +75,7 @@ L'aplicació permet consultar entrenaments disponibles, filtrar per nom, descrip
 - npm 11.12.1
 - Angular CLI 22.2.1
 - Angular 22
+- Angular CDK 22
 - Git 2.56.0.windows.1
 
 ## Com crear i executar el projecte
@@ -133,6 +134,18 @@ A part, s'ha incorporat el següent:
 
 ## Estat de l'EAC4
 
+En la branca creada amb anterioritat, ra4-navegacio, s'han creat els següents components:
+
+- CatalegPageComponent: pàgina que mostra el catàleg i permet cercar i filtrar els entrenaments
+- DetallPageComponent: pàgina que mostra la informació i els detalls d'un entrenament
+- LoginPageComponent: pàgina que permet iniciar sessió
+- AdminPageComponent: pàgina d'administració que permet afegir nous entrenaments
+- EstadistiquesPageComponent: pàgina que mostra les estadístiques dels entrenaments
+- EstadistiquesCatalegComponent: component que mostra el número d'entrenaments, la durada mitjana i el recompte per categoria i nivell
+
+En la mateixa branca, s'ha creat el següent servei:
+
+- AuthService: permet iniciar i tancar sessió i guardar l'estat de l'usuari al localStorage (de manera simulada).
 
 ### Autenticació simulada
 
@@ -141,6 +154,15 @@ La ruta /admin/nou està protegida amb authGuard.
 Les credencials de prova són:
 - Usuari: qualsevol nom amb un mínim de 3 caràcters
 - Contrasenya: ioc2026
+
+A part, s'ha incorporat el següent:
+
+- Navegació entre les diferents pàgines amb rutes amb paràmetres i queryParams
+- Fil d'Ariadna i indicació de la ruta activa en el moment
+- Autenticació simulada i protecció de la ruta amb authGuard
+- Lazy loading amb loadComponent i loadChildren
+- Virtualització de la llista d'entrenaments amb Angular CDK
+- Afegit navegacio.md al directori 'docs', que conté el mapa de carpetes del projecte
 
 ## Enllaç del repositori
 

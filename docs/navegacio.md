@@ -40,6 +40,7 @@ src/app/
 │       ├── admin.routes.ts
 │       └── admin-page/
 ├── components/
+│   ├── estadistiques-cataleg/
 │   ├── etiqueta-categoria/
 │   ├── filtres-entrenaments/
 │   ├── formulari-cerca/
@@ -63,3 +64,12 @@ src/app/
 - Lazy loading amb loadChildren a la secció d'administració.
 - Càrrega de pàgines amb loadComponent.
 - Preloading amb withPreloading(PreloadAllModules).
+- `OnPush` a `LlistaElementsComponent` i `EstadistiquesCatalegComponent`
+- Virtualització amb `cdk-virtual-scroll-viewport` (itemSize 200)
+- `@defer (on viewport)` per a les estadístiques
+
+## Build
+
+- Comanda: `ng build`
+- Mida inicial: 312,63 kB raw / 87,63 kB transfer (data)
+- Chunks lazy: cataleg-page, admin-page, detall-page, login-page, estadistiques-cataleg, estadistiques-page, admin-routes.
